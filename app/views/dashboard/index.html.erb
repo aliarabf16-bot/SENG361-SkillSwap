@@ -1,0 +1,95 @@
+<div class="hero">
+  <span class="tag">SENG 361 - Team Project</span>
+
+  <h1>Welcome to SkillSwap</h1>
+
+  <p>
+    Connect students, share knowledge,
+    and learn together.
+  </p>
+
+  <div class="actions">
+    <%= link_to "Explore Skills", skills_path,
+        class: "btn" %>
+
+    <%= link_to "Request Help", new_help_request_path,
+        class: "btn secondary" %>
+  </div>
+</div>
+
+<div class="stats">
+
+  <div class="stat">
+    <span>Students</span>
+    <h2><%= @students_count %></h2>
+  </div>
+
+  <div class="stat">
+    <span>Available Skills</span>
+    <h2><%= @skills_count %></h2>
+  </div>
+
+  <div class="stat">
+    <span>Help Requests</span>
+    <h2><%= @requests_count %></h2>
+  </div>
+
+  <div class="stat">
+    <span>Learning Sessions</span>
+    <h2><%= @sessions_count %></h2>
+  </div>
+
+  <div class="stat">
+    <span>Completed Sessions</span>
+    <h2><%= @completed_count %></h2>
+  </div>
+
+</div>
+
+<div class="panel">
+
+  <h2>Recent Learning Sessions</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>Teacher</th>
+        <th>Learner</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @recent_sessions.each do |session| %>
+        <tr>
+          <td><%= session.skill.name %></td>
+
+          <td>
+            <%= session.skill.student.name %>
+          </td>
+
+          <td>
+            <%= session.help_request.student.name %>
+          </td>
+
+          <td>
+            <%= session.scheduled_at.strftime("%d %b %Y, %H:%M") %>
+          </td>
+
+          <td>
+            <span class="status">
+              <%= session.status %>
+            </span>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if @recent_sessions.empty? %>
+    <p>No learning sessions yet.</p>
+  <% end %>
+
+</div>

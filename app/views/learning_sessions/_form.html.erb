@@ -1,0 +1,49 @@
+<%= form_with(model: learning_session) do |form| %>
+
+  <% if learning_session.errors.any? %>
+    <div class="error">
+      <% learning_session.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :skill_id, "Skill and Teacher" %>
+
+    <%= form.collection_select :skill_id,
+        Skill.includes(:student).order(:name),
+        :id,
+        ->(skill) { "#{skill.name} - #{skill.student.name}" },
+        { prompt: "Select skill" },
+        { required: true } %>
+  </div>
+
+  <div>
+    <%= form.label :help_request_id, "Request and Learner" %>
+
+    <%= form.collection_select :help_request_id,
+        HelpRequest.includes(:student).order(:topic),
+        :id,
+        ->(request) { "#{request.topic} - #{request.student.name}" },
+        { prompt: "Select help request" },
+        { required: true } %>
+  </div>
+
+  <div>
+    <%= form.label :scheduled_at, "Session Date and Time" %>
+    <%= form.datetime_field :scheduled_at, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :status %>
+
+    <%= form.select :status,
+        ["Scheduled", "Completed", "Cancelled"],
+        {},
+        { required: true } %>
+  </div>
+
+  <%= form.submit "Save Session" %>
+
+<% end %>

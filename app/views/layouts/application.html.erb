@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SkillSwap - Peer Learning System</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application",
+        "data-turbo-track": "reload" %>
+
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+
+    <header>
+      <nav>
+        <%= link_to "SkillSwap", root_path,
+            class: "brand" %>
+
+        <div class="nav-links">
+          <%= link_to "Dashboard", root_path %>
+          <%= link_to "Students", students_path %>
+          <%= link_to "Skills", skills_path %>
+          <%= link_to "Help Requests", help_requests_path %>
+          <%= link_to "Sessions", learning_sessions_path %>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+
+      <% if notice.present? %>
+        <div class="success"><%= notice %></div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div class="error"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+
+    </main>
+
+    <footer>
+      <p>SkillSwap | Peer Learning System</p>
+      <p>SENG 361 - Team Project</p>
+    </footer>
+
+  </body>
+</html>

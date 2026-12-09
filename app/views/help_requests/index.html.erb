@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Help requests" %>
+
+<h1>Help requests</h1>
+
+<div id="help_requests">
+  <% @help_requests.each do |help_request| %>
+    <%= render help_request %>
+    <p>
+      <%= link_to "Show this help request", help_request %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New help request", new_help_request_path %>

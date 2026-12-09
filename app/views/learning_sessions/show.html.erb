@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @learning_session %>
+
+<div>
+  <%= link_to "Edit this learning session", edit_learning_session_path(@learning_session) %> |
+  <%= link_to "Back to learning sessions", learning_sessions_path %>
+
+  <%= button_to "Destroy this learning session", @learning_session, method: :delete %>
+</div>

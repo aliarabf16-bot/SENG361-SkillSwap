@@ -1,0 +1,11 @@
+<% content_for :title, "New help request" %>
+
+<h1>New help request</h1>
+
+<%= render "form", help_request: @help_request %>
+
+<br>
+
+<div>
+  <%= link_to "Back to help requests", help_requests_path %>
+</div>

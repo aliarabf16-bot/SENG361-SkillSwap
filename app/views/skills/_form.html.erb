@@ -1,0 +1,32 @@
+<%= form_with(model: skill) do |form| %>
+
+  <% if skill.errors.any? %>
+    <div class="error">
+      <% skill.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :student_id, "Teacher" %>
+
+    <%= form.collection_select :student_id,
+        Student.order(:name), :id, :name,
+        { prompt: "Select student" },
+        { required: true } %>
+  </div>
+
+  <div>
+    <%= form.label :name, "Skill Name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description, required: true %>
+  </div>
+
+  <%= form.submit "Save Skill" %>
+
+<% end %>

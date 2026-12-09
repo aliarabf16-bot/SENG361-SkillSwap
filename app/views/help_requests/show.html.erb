@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @help_request %>
+
+<div>
+  <%= link_to "Edit this help request", edit_help_request_path(@help_request) %> |
+  <%= link_to "Back to help requests", help_requests_path %>
+
+  <%= button_to "Destroy this help request", @help_request, method: :delete %>
+</div>

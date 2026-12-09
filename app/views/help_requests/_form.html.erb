@@ -1,0 +1,32 @@
+<%= form_with(model: help_request) do |form| %>
+
+  <% if help_request.errors.any? %>
+    <div class="error">
+      <% help_request.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :student_id, "Student" %>
+
+    <%= form.collection_select :student_id,
+        Student.order(:name), :id, :name,
+        { prompt: "Select student" },
+        { required: true } %>
+  </div>
+
+  <div>
+    <%= form.label :topic %>
+    <%= form.text_field :topic, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description, required: true %>
+  </div>
+
+  <%= form.submit "Save Request" %>
+
+<% end %>

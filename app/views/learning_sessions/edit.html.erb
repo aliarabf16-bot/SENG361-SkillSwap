@@ -1,0 +1,12 @@
+<% content_for :title, "Editing learning session" %>
+
+<h1>Editing learning session</h1>
+
+<%= render "form", learning_session: @learning_session %>
+
+<br>
+
+<div>
+  <%= link_to "Show this learning session", @learning_session %> |
+  <%= link_to "Back to learning sessions", learning_sessions_path %>
+</div>

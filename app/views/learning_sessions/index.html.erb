@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Learning sessions" %>
+
+<h1>Learning sessions</h1>
+
+<div id="learning_sessions">
+  <% @learning_sessions.each do |learning_session| %>
+    <%= render learning_session %>
+    <p>
+      <%= link_to "Show this learning session", learning_session %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New learning session", new_learning_session_path %>
